@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Objectifs 2026">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoiT2JqZWN0aWZzIDIwMjYiLCJzaG9ydF9uYW1lIjoiT2JqZWN0aWZzIiwic3RhcnRfdXJsIjoiLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiYmFja2dyb3VuZF9jb2xvciI6IiMwZDExMTciLCJ0aGVtZV9jb2xvciI6IiMwZDExMTciLCJpY29ucyI6W3sic3JjIjoiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxOTInIGhlaWdodD0nMTkyJyUzRSUzQ3JlY3Qgd2lkdGg9JzE5MicgaGVpZ2h0PScxOTInIGZpbGw9JyUyMzBkMTExNycvJTNFJTNDdGV4dCB4PScxMCcgeT0nMTMwJyBmb250LXNpemU9JzEyMCcgZmlsbD0nJTIzNThhNmZmJyBmb250LWZhbWlseT0nbW9ub3NwYWNlJyUzRfCfjoYlM0MvdGV4dCUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <title>Objectifs 2026 • Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --border: #30363d;
+            --text-primary: #c9d1d9;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.3);
+            --success: #3fb950;
+            --level-0: #161b22;
+            --level-1: #0e4429;
+            --level-2: #006d32;
+            --level-3: #26a641;
+            --level-4: #39d353;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 2rem;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(88, 166, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(57, 211, 83, 0.05) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .header-left h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--success) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .add-habit-btn {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-habit-btn:hover {
+            background: var(--accent);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .habit-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .habit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .habit-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .habit-icon {
+            font-size: 1.8rem;
+        }
+
+        .habit-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .habit-tag.quotidien {
+            background: rgba(57, 211, 83, 0.2);
+            color: var(--success);
+        }
+
+        .habit-tag.hebdomadaire {
+            background: rgba(88, 166, 255, 0.2);
+            color: var(--accent);
+        }
+
+        .habit-tag.mensuel {
+            background: rgba(255, 184, 0, 0.2);
+            color: #ffb800;
+        }
+
+        .habit-tag.annuel {
+            background: rgba(168, 85, 247, 0.2);
+            color: #a855f7;
+        }
+
+        .edit-icon {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .edit-icon:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .delete-icon {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 0.25rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .delete-icon:hover {
+            color: #f85149;
+            transform: scale(1.1);
+        }
+
+        .habit-stats {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            flex-direction: row;
+            align-items: center;
+        }
+
+        .habit-stat {
+            display: flex;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .habit-stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .habit-stat-label {
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .contribution-graph {
+            margin-top: 1.5rem;
+            position: relative;
+        }
+
+        .graph-scroll-container {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .graph-grid {
+            display: grid;
+            grid-template-rows: repeat(7, 14px);
+            grid-auto-flow: column;
+            gap: 3px;
+        }
+
+        .day-cell {
+            width: 14px;
+            height: 14px;
+            border-radius: 2px;
+            background: var(--level-0);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .day-cell:hover {
+            border-color: var(--accent);
+            transform: scale(1.15);
+            z-index: 10;
+        }
+
+        .day-cell.level-1 { background: var(--level-1); }
+        .day-cell.level-2 { background: var(--level-2); }
+        .day-cell.level-3 { background: var(--level-3); }
+        .day-cell.level-4 { background: var(--level-4); }
+        .day-cell.today { 
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .legend {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            padding-right: 0.5rem;
+        }
+
+        .legend-item {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            margin: 0 1px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .tag-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .tag-btn {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tag-btn:hover {
+            border-color: var(--accent);
+        }
+
+        .tag-btn.active {
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn.primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--success);
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .modal-btn.secondary:hover {
+            border-color: var(--accent);
+        }
+
+        .tooltip {
+            position: fixed;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--accent);
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .tooltip.active {
+            opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            .header-left h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 0.9rem;
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .add-habit-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>objectifs_2026.log</h1>
+                <p class="subtitle">Track tes habitudes • Build tes streaks • Own ton année</p>
+            </div>
+            <button class="add-habit-btn" onclick="openAddHabitModal()">+ Nouvel Objectif</button>
+        </header>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-label">Total Objectifs</div>
+                <div class="stat-value" id="totalHabits">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Jours Actifs</div>
+                <div class="stat-value" id="activeDays">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Taux Complétude</div>
+                <div class="stat-value" id="completionRate">0%</div>
+            </div>
+        </div>
+
+        <div class="habits-section">
+            <div id="habitsContainer"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="addHabitModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Nouvel Objectif 2026</h2>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label class="form-label">Nom de l'objectif</label>
+                    <input type="text" class="form-input" id="habitName" placeholder="ex: Guitare quotidienne" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fréquence</label>
+                    <div class="tag-selector">
+                        <button type="button" class="tag-btn active" data-tag="quotidien" onclick="selectTag('quotidien')">Quotidien</button>
+                        <button type="button" class="tag-btn" data-tag="hebdomadaire" onclick="selectTag('hebdomadaire')">Hebdomadaire</button>
+                        <button type="button" class="tag-btn" data-tag="mensuel" onclick="selectTag('mensuel')">Mensuel</button>
+                        <button type="button" class="tag-btn" data-tag="annuel" onclick="selectTag('annuel')">Annuel</button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" onclick="closeAddHabitModal()">Annuler</button>
+                    <button type="submit" class="modal-btn primary">Créer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="editHabitModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Modifier l'objectif</h2>
+            <form id="editHabitForm">
+                <div class="form-group">
+                    <label class="form-label">Nom de l'objectif</label>
+                    <input type="text" class="form-input" id="editHabitName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Fréquence</label>
+                    <div class="tag-selector" id="editTagSelector">
+                        <button type="button" class="tag-btn" data-tag="quotidien" onclick="selectEditTag('quotidien')">Quotidien</button>
+                        <button type="button" class="tag-btn" data-tag="hebdomadaire" onclick="selectEditTag('hebdomadaire')">Hebdomadaire</button>
+                        <button type="button" class="tag-btn" data-tag="mensuel" onclick="selectEditTag('mensuel')">Mensuel</button>
+                        <button type="button" class="tag-btn" data-tag="annuel" onclick="selectEditTag('annuel')">Annuel</button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn secondary" onclick="closeEditModal()">Annuler</button>
+                    <button type="submit" class="modal-btn primary">Sauvegarder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const STORAGE_KEY = 'habits_2026';
+
+        function loadHabits() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+
+        function saveHabits(habits) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(habits));
+        }
+
+        let habits = loadHabits();
+        let currentEditHabitId = null;
+        let selectedTag = 'quotidien';
+        let selectedEditTag = 'quotidien';
+
+        function selectTag(tag) {
+            selectedTag = tag;
+            document.querySelectorAll('.tag-selector:not(#editTagSelector) .tag-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.tag-selector:not(#editTagSelector) [data-tag="${tag}"]`).classList.add('active');
+        }
+
+        function selectEditTag(tag) {
+            selectedEditTag = tag;
+            document.querySelectorAll('#editTagSelector .tag-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`#editTagSelector [data-tag="${tag}"]`).classList.add('active');
+        }
+
+        function openAddHabitModal() {
+            selectedTag = 'quotidien';
+            document.querySelectorAll('.tag-selector:not(#editTagSelector) .tag-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.tag-selector:not(#editTagSelector) [data-tag="quotidien"]').classList.add('active');
+            document.getElementById('addHabitModal').classList.add('active');
+            document.getElementById('habitName').focus();
+        }
+
+        function closeAddHabitModal() {
+            document.getElementById('addHabitModal').classList.remove('active');
+            document.getElementById('habitForm').reset();
+        }
+
+        function openEditModal(habitId) {
+            currentEditHabitId = habitId;
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+            
+            document.getElementById('editHabitName').value = habit.name;
+            selectedEditTag = habit.tag || 'quotidien';
+            
+            document.querySelectorAll('#editTagSelector .tag-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`#editTagSelector [data-tag="${selectedEditTag}"]`).classList.add('active');
+            
+            document.getElementById('editHabitModal').classList.add('active');
+            document.getElementById('editHabitName').focus();
+        }
+
+        function closeEditModal() {
+            document.getElementById('editHabitModal').classList.remove('active');
+            document.getElementById('editHabitForm').reset();
+            currentEditHabitId = null;
+        }
+
+        function cycleIntensity(habitId, dateStr) {
+            const habit = habits.find(h => h.id === habitId);
+            if (!habit) return;
+
+            const current = habit.completions[dateStr] || 0;
+            const next = current === 4 ? 0 : current + 1;
+
+            if (next === 0) {
+                delete habit.completions[dateStr];
+            } else {
+                habit.completions[dateStr] = next;
+            }
+
+            saveHabits(habits);
+            updateCellDisplay(habitId, dateStr, next);
+            calculateStats();
+        }
+
+        function updateCellDisplay(habitId, dateStr, intensity) {
+            const cell = document.querySelector(`[data-habit="${habitId}"][data-date="${dateStr}"]`);
+            if (!cell) return;
+            
+            cell.className = cell.className.split(' ').filter(c => !c.startsWith('level-')).join(' ');
+            
+            if (intensity > 0) {
+                cell.classList.add(`level-${intensity}`);
+            }
+        }
+
+        document.getElementById('habitForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('habitName').value;
+            const icon = '●';
+            
+            const newHabit = {
+                id: Date.now(),
+                name,
+                icon,
+                tag: selectedTag,
+                completions: {},
+                createdAt: new Date().toISOString()
+            };
+
+            habits.push(newHabit);
+            saveHabits(habits);
+            renderHabits();
+            closeAddHabitModal();
+        });
+
+        document.getElementById('editHabitForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newName = document.getElementById('editHabitName').value;
+            
+            const habit = habits.find(h => h.id === currentEditHabitId);
+            if (habit) {
+                habit.name = newName;
+                habit.tag = selectedEditTag;
+                saveHabits(habits);
+                renderHabits();
+            }
+            
+            closeEditModal();
+        });
+
+        function deleteHabit(id) {
+            if (confirm('Supprimer cet objectif ?')) {
+                habits = habits.filter(h => h.id !== id);
+                saveHabits(habits);
+                renderHabits();
+            }
+        }
+
+        function formatDate(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function calculateStats() {
+            const totalHabits = habits.length;
+            let totalCompletions = 0;
+            const allDates = new Set();
+
+            habits.forEach(habit => {
+                const completionDates = Object.keys(habit.completions);
+                totalCompletions += completionDates.length;
+                completionDates.forEach(date => allDates.add(date));
+                
+                const daysEl = document.querySelector(`[data-days-for="${habit.id}"]`);
+                if (daysEl) daysEl.textContent = completionDates.length;
+            });
+
+            const daysInYear = 365;
+            const activeDays = allDates.size;
+            const completionRate = totalHabits > 0 
+                ? Math.round((totalCompletions / (totalHabits * daysInYear)) * 100) 
+                : 0;
+
+            document.getElementById('totalHabits').textContent = totalHabits;
+            document.getElementById('activeDays').textContent = activeDays;
+            document.getElementById('completionRate').textContent = `${completionRate}%`;
+        }
+
+        function renderHabits() {
+            const container = document.getElementById('habitsContainer');
+            container.innerHTML = '';
+
+            if (habits.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-secondary); padding: 3rem;">Aucun objectif. Clique sur "+ Nouvel Objectif" pour commencer !</div>';
+                calculateStats();
+                return;
+            }
+
+            habits.forEach(habit => {
+                const card = createHabitCard(habit);
+                container.appendChild(card);
+            });
+
+            calculateStats();
+        }
+
+        function createHabitCard(habit) {
+            const card = document.createElement('div');
+            card.className = 'habit-card';
+
+            const completionCount = Object.keys(habit.completions).length;
+            const tag = habit.tag || 'quotidien';
+            
+            card.innerHTML = `
+                <div class="habit-header">
+                    <div class="habit-title">
+                        <span class="habit-icon">${habit.icon}</span>
+                        <span>${habit.name}</span>
+                        <span class="habit-tag ${tag}">${tag}</span>
+                        <span class="edit-icon material-icons" onclick="openEditModal(${habit.id})" title="Modifier">edit</span>
+                        <span class="delete-icon material-icons" onclick="deleteHabit(${habit.id})" title="Supprimer">delete</span>
+                    </div>
+                    <div class="habit-stats">
+                        <div class="habit-stat">
+                            <span class="habit-stat-value" data-days-for="${habit.id}">${completionCount}</span>
+                            <span class="habit-stat-label">Jours</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="contribution-graph">
+                    ${createContributionGraph(habit)}
+                    <div class="legend">
+                        <span>Moins</span>
+                        <div class="legend-item" style="background: var(--level-0)"></div>
+                        <div class="legend-item" style="background: var(--level-1)"></div>
+                        <div class="legend-item" style="background: var(--level-2)"></div>
+                        <div class="legend-item" style="background: var(--level-3)"></div>
+                        <div class="legend-item" style="background: var(--level-4)"></div>
+                        <span>Plus</span>
+                    </div>
+                </div>
+            `;
+
+            return card;
+        }
+
+        function createContributionGraph(habit) {
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayStr = formatDate(today);
+            
+            const startOfYear = new Date(2026, 0, 1);
+            
+            const startDate = new Date(startOfYear);
+            const dayOfWeek = startDate.getDay();
+            const daysToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+            startDate.setDate(startDate.getDate() - daysToMonday);
+            
+            const endOfYear = new Date(2026, 11, 31);
+            const daysDiff = Math.ceil((endOfYear - startDate) / (1000 * 60 * 60 * 24));
+            const numWeeks = Math.ceil(daysDiff / 7);
+            
+            const weeks = [];
+            for (let weekNum = 0; weekNum < numWeeks; weekNum++) {
+                const week = [];
+                for (let dayNum = 0; dayNum < 7; dayNum++) {
+                    const date = new Date(startDate);
+                    date.setDate(startDate.getDate() + weekNum * 7 + dayNum);
+                    week.push(date);
+                }
+                weeks.push(week);
+            }
+
+            let graphHtml = '<div class="graph-scroll-container">';
+            graphHtml += '<div class="graph-grid">';
+            
+            weeks.forEach(week => {
+                week.forEach(date => {
+                    const dateStr = formatDate(date);
+                    const intensity = habit.completions[dateStr] || 0;
+                    const isToday = dateStr === todayStr;
+                    const isIn2026 = date.getFullYear() === 2026;
+                    const level = intensity > 0 ? `level-${intensity}` : 'level-0';
+                    const opacity = isIn2026 ? '1' : '0.2';
+                    
+                    graphHtml += `<div 
+                        class="day-cell ${level} ${isToday ? 'today' : ''}" 
+                        style="opacity: ${opacity}"
+                        data-habit="${habit.id}"
+                        data-date="${dateStr}"
+                        onclick="cycleIntensity(${habit.id}, '${dateStr}')"
+                        onmousemove="showTooltip(event, '${dateStr}', ${intensity})"
+                        onmouseleave="hideTooltip()"
+                    ></div>`;
+                });
+            });
+            
+            graphHtml += '</div></div>';
+            
+            return graphHtml;
+        }
+
+        function showTooltip(event, dateStr, intensity) {
+            const tooltip = document.getElementById('tooltip');
+            const date = new Date(dateStr + 'T00:00:00');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = date.toLocaleDateString('fr-FR', options);
+            
+            const intensityText = intensity === 0 ? '' : ` • Niveau ${intensity}/4`;
+            tooltip.textContent = `${formattedDate}${intensityText}`;
+            
+            tooltip.style.left = event.clientX + 10 + 'px';
+            tooltip.style.top = event.clientY + 10 + 'px';
+            
+            tooltip.classList.add('active');
+        }
+
+        function hideTooltip() {
+            const tooltip = document.getElementById('tooltip');
+            tooltip.classList.remove('active');
+        }
+
+        if (habits.length === 0) {
+            habits = [
+                {
+                    id: Date.now(),
+                    name: 'Guitare quotidienne',
+                    icon: '🎸',
+                    tag: 'quotidien',
+                    completions: {
+                        '2026-01-01': 3,
+                    },
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            saveHabits(habits);
+        }
+
+        renderHabits();
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeAddHabitModal();
+                closeEditModal();
+            }
+        });
+
+        document.getElementById('addHabitModal').addEventListener('click', (e) => {
+            if (e.target.id === 'addHabitModal') {
+                closeAddHabitModal();
+            }
+        });
+
+        document.getElementById('editHabitModal').addEventListener('click', (e) => {
+            if (e.target.id === 'editHabitModal') {
+                closeEditModal();
+            }
+        });
+    </script>
+</body>
+</html>
